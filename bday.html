@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy Birthday, Jyantika 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #ffe6f7, #fdf2ff, #fff);
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 900px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 24px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.08);
+      padding: 24px 18px 26px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 32px 40px 34px;
+      }
+    }
+
+    .container::before,
+    .container::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(40px);
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .container::before {
+      width: 220px;
+      height: 220px;
+      background: #ffb3d9;
+      top: -90px;
+      right: -70px;
+    }
+
+    .container::after {
+      width: 220px;
+      height: 220px;
+      background: #c7e7ff;
+      bottom: -100px;
+      left: -90px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 22px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 4px 10px;
+      font-size: 11px;
+      border-radius: 999px;
+      background: rgba(255, 182, 193, 0.18);
+      color: #c2185b;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .badge span {
+      font-size: 13px;
+    }
+
+    h1 {
+      font-size: clamp(26px, 4.8vw, 32px);
+      color: #2c1338;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #6b5a75;
+    }
+
+    .subtitle strong {
+      color: #c2185b;
+    }
+
+    .heart-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 18px 0 12px;
+      color: #f06292;
+      font-size: 16px;
+    }
+
+    .heart-divider::before,
+    .heart-divider::after {
+      content: "";
+      width: 36px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #f8bbd0, transparent);
+    }
+
+    .intro-note {
+      text-align: center;
+      font-size: 14px;
+      color: #5b4c68;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .intro-note strong {
+      color: #c2185b;
+    }
+
+    /* LETTERS */
+
+    .letters-wrapper {
+      position: relative;
+      margin-top: 10px;
+      z-index: 1;
+    }
+
+    .letter-card {
+      background: #fff9fb;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 182, 193, 0.55);
+      padding: 16px 14px 18px;
+      box-shadow: 0 10px 24px rgba(251, 181, 211, 0.25);
+      position: relative;
+      display: none;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    @media (min-width: 640px) {
+      .letter-card {
+        padding: 18px 22px 20px;
+      }
+    }
+
+    .letter-card.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .letter-card::before {
+      content: "✉";
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      font-size: 16px;
+      opacity: 0.7;
+    }
+
+    .card-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: #ec407a;
+      margin-bottom: 4px;
+    }
+
+    .card-subtitle {
+      font-size: 18px;
+      color: #3d2447;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .card-text {
+      font-size: 14px;
+      color: #5b4c68;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+
+    .card-footer {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #a26a9c;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px dashed rgba(236, 64, 122, 0.4);
+      font-size: 11px;
+      color: #d81b60;
+    }
+
+    /* NAVIGATION */
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      gap: 10px;
+      font-size: 13px;
+      color: #6b5a75;
+      flex-wrap: wrap;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8bbd0;
+      color: #4a154b;
+      font-weight: 500;
+      box-shadow: 0 4px 12px rgba(244, 143, 177, 0.5);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease, opacity 0.2s;
+    }
+
+    button.secondary {
+      background: #f3e5f5;
+      box-shadow: 0 3px 8px rgba(149, 117, 205, 0.35);
+      color: #4527a0;
+    }
+
+    button:active {
+      transform: translateY(1px) scale(0.99);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: default;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .progress-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #e0cde9;
+      transition: all 0.2s ease;
+    }
+
+    .dot.active {
+      width: 18px;
+      background: #ec407a;
+    }
+
+    .final-message {
+      text-align: center;
+      font-size: 13px;
+      color: #7a5b88;
+      margin-top: 14px;
+      line-height: 1.5;
+    }
+
+    .signature {
+      margin-top: 6px;
+      font-size: 12px;
+      color: #a26a9c;
+      text-align: center;
+    }
+
+    .signature strong {
+      color: #6a1b9a;
+    }
+
+    /* CONFETTI DOTS */
+    .confetti-dot {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      pointer-events: none;
+      opacity: 0;
+      animation: fall 1.6s linear forwards;
+      z-index: 9999;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-20px);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(60vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">
+        <span>🎂</span> Birthday surprise just for you
+      </div>
+      <h1>Happy Birthday, <span id="herName">Jyantika</span> 💗</h1>
+      <p class="subtitle">
+        From <strong id="myName">Ayush</strong>, to the girl who makes my world feel like home.
+      </p>
+
+      <div class="heart-divider">♥</div>
+
+      <p class="intro-note">
+        I didn’t know how to say everything in one message… so I built you a tiny
+        <strong>website of letters</strong> instead. Swipe / tap / click through each letter slowly, okay?
+        You deserve all of it. 💌
+      </p>
+    </header>
+
+    <section class="letters-wrapper">
+      <!-- LETTER 1 -->
+      <div class="letter-card active">
+        <div class="card-title">Letter 01</div>
+        <div class="card-subtitle">You are my favourite "what if"</div>
+        <p class="card-text">
+Dear Jyantika (ya phir meri bebo 💕),
+
+Kabhi kabhi sochta hu… agar tum meri life me nahi aati,
+to kitna boring, kitna blank hota sab.
+Tumhari ek “hi” se jo smile aa jati hai na,
+vo koi aur nahi la sakta.
+
+Tumhari cute si aadatein, tumhara chup rehkar bhi itna kuch keh dena,
+sab itna special lagta hai ki main honestly future
+tumhare bina imagine hi nahi kar pata.
+
+Tum ho… isliye meri life beautiful lagti hai.        
+        </p>
+        <div class="card-footer">
+          <span class="pill">Reason 1: You feel like magic ✨</span>
+          <span>Forever yours, Ayush</span>
+        </div>
+      </div>
+
+      <!-- LETTER 2 -->
+      <div class="letter-card">
+        <div class="card-title">Letter 02</div>
+        <div class="card-subtitle">Why you matter to me</div>
+        <p class="card-text">
+Babu,
+
+Tum shayad khud ko normal samajhti ho,
+but meri nazron me tum “just another girl” nahi ho.
+Tum vo ho:
+
+• jiske ek text se mera pura mood change ho jata hai  
+• jiske liye main sab kuch side me rakh deta hu  
+• jiske liye main apne aap ka better version banna chahta hu  
+
+Tum meri life ka optional part nahi ho,
+tum mera favourite chapter ho —
+jo main baar baar padhna chahta hu.        
+        </p>
+        <div class="card-footer">
+          <span class="pill">Reason 2: You changed my sky ☁</span>
+          <span>With all my heart</span>
+        </div>
+      </div>
+
+      <!-- LETTER 3 -->
+      <div class="letter-card">
+        <div class="card-title">Letter 03</div>
+        <div class="card-subtitle">Muted calls, loud feelings</div>
+        <p class="card-text">
+My sweet Jyantika,
+
+Tumhari hasi — cutest.  
+Tumhara thoda naraz hona — adorable.  
+Tumhara overthinking — irritating… but still, mine. 😌
+
+Aur sabse zyada special?
+Hamari vo all-night video calls,
+jahan tumhara mic muted hota hai,
+aur main tumhare lips read karke har word decode karta hoon.
+
+Tum kuch bolti nahi ho,
+par main sab sun leta hu.
+Woh silence bhi itna loud lagta hai…
+jaise “I trust you, I’m yours” ka signal ho.        
+        </p>
+        <div class="card-footer">
+          <span class="pill">Reason 3: Even our silence talks 🫶</span>
+          <span>Your decoder boy</span>
+        </div>
+      </div>
+
+      <!-- LETTER 4 -->
+      <div class="letter-card">
+        <div class="card-title">Letter 04</div>
+        <div class="card-subtitle">When you feel you're not enough</div>
+        <p class="card-text">
+Hey bebo,
+
+Jab tum sochti ho ki tum enough nahi ho,
+please yaad rakhna:
+
+Meri life me tumhari jagah koi aur fill nahi kar sakta.
+Na ab, na kabhi.
+
+Main tumhare saare mood swings, insecurities, doubts,
+har breakdown ke sath hoon…
+not because I have to,
+but because I WANT TO.
+
+Tum perfect nahi ho shayad,
+par mere liye tum perfect se bhi zyada ho.
+Tum meri favourite imperfection ho. ❤        
+        </p>
+        <div class="card-footer">
+          <span class="pill">Reason 4: You are my safe place 🏡</span>
+          <span>I’ve got you</span>
+        </div>
+      </div>
+
+      <!-- LETTER 5 -->
+      <div class="letter-card">
+        <div class="card-title">Letter 05</div>
+        <div class="card-subtitle">Little things I adore</div>
+        <p class="card-text">
+My person,
+
+Mujhe tumhari sab choti choti cheezein pasand hain:
+
+• jab tum “hmm” bolke bhi 100 baatein chhupa leti ho  
+• jab tum random se reels bhejkar “dekhoooo” bolti ho  
+• jab tum thoda possessive ho jaati ho  
+• jab tum khud se zyada sabki care karti ho  
+
+Tumne mujhe sikhaya ki
+“comfortable silence” bhi kitna beautiful ho sakta hai,
+jab saamne tum ho.
+
+Sach me, tum mere din ka
+cutest notification ho.        
+        </p>
+        <div class="card-footer">
+          <span class="pill">Reason 5: Your little things = my big happiness 🌸</span>
+          <span>Always yours</span>
+        </div>
+      </div>
+
+      <!-- LETTER 6 -->
+      <div class="letter-card">
+        <div class="card-title">Letter 06</div>
+        <div class="card-subtitle">The future I secretly wish for</div>
+        <p class="card-text">
+Jyantika,
+
+Main future predict to nahi kar sakta,
+par agar mera future ek movie hota,
+to end credits me sirf ek line hoti:
+
+“Starring: Ayush & Jyantika — still together, still in love.”
+
+Main tumhare sath random walks,
+late night calls, stupid fights,
+aur har birthday celebrate karna chahta hu.
+
+Year by year.  
+Age by age.  
+Phase by phase.
+
+Bas meri ek choti si wish:
+tum hamesha mere paas raho.        
+        </p>
+        <div class="card-footer">
+          <span class="pill">Reason 6: I choose you, everyday 🌙</span>
+          <span>From your Ayush</span>
+        </div>
+      </div>
+
+      <!-- LETTER 7 -->
+      <div class="letter-card">
+        <div class="card-title">Letter 07</div>
+        <div class="card-subtitle">On your bad days</div>
+        <p class="card-text">
+Babu,
+
+Jab tum tired ho,
+ro lene ka mann karta hai,
+ya lagta hai sab kharab ho raha hai…
+
+To please yaad rakhna:
+tumhare paas ek banda hai
+jo genuinely tumhara hai.
+
+Main perfect nahi hu,
+par main tumhe kabhi akela feel nahi hone dunga.
+Tumhare har “I’m not okay” ke peeche
+main hoon — ready to listen,
+ready to stay.
+
+Tum gir sakti ho, toot sakti ho,
+par main tumhe hamesha pick karunga.
+Promise.        
+        </p>
+        <div class="card-footer">
+          <span class="pill">Reason 7: I’m on your side, always 🛡</span>
+          <span>Your safe place</span>
+        </div>
+      </div>
+
+      <!-- LETTER 8 -->
+      <div class="letter-card">
+        <div class="card-title">Letter 08</div>
+        <div class="card-subtitle">The most honest line</div>
+        <p class="card-text">
+Birthday girl,
+
+Aaj ke din duniya ke liye bas ek aur date hogi,
+but mere liye ye vo din hai
+jab meri favourite human is duniya me aayi.
+
+Mujhe complicated lines nahi chahiye,
+na heavy shayari.
+
+Bas seedhi simple baat:
+
+I love you, Jyantika.  
+Dil se. Purely. Stupidly.  
+Aur jitna aaj karta hu,
+usse zyada kal karunga.  
+
+Happy Birthday, my love. 🎂💗        
+        </p>
+        <div class="card-footer">
+          <span class="pill">Bonus reason: You’re my favourite human 🌍</span>
+          <span>Endless love, Ayush</span>
+        </div>
+      </div>
+
+      <!-- NAV + FOOTER -->
+      <div class="nav-controls">
+        <div class="nav-buttons">
+          <button class="secondary" id="prevBtn">← Previous letter</button>
+          <button id="nextBtn">Next letter →</button>
+        </div>
+        <div class="progress-dots" id="dots"></div>
+      </div>
+
+      <p class="final-message">
+        P.S. Jab bhi tumhe doubt ho mere feelings pe,
+        ya mujhe miss karo… bas ye page dobara open kar lena.
+      </p>
+      <p class="signature">
+        With all my love,  
+        <strong>Ayush</strong> ♡
+      </p>
+    </section>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const cards = document.querySelectorAll(".letter-card");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const dotsContainer = document.getElementById("dots");
+      const total = cards.length;
+      let currentIndex = 0;
+
+      function createDots() {
+        dotsContainer.innerHTML = "";
+        for (let i = 0; i < total; i++) {
+          const dot = document.createElement("div");
+          dot.className = "dot" + (i === 0 ? " active" : "");
+          dot.dataset.index = i.toString();
+          dot.addEventListener("click", function () {
+            goToIndex(i, true);
+          });
+          dotsContainer.appendChild(dot);
+        }
+      }
+
+      function updateDots() {
+        const dots = dotsContainer.querySelectorAll(".dot");
+        dots.forEach((dot, i) => {
+          dot.classList.toggle("active", i === currentIndex);
+        });
+      }
+
+      function showCard(index) {
+        cards.forEach((card, i) => {
+          card.classList.toggle("active", i === index);
+        });
+        prevBtn.disabled = index === 0;
+        nextBtn.disabled = index === total - 1;
+        updateDots();
+      }
+
+      function createConfetti() {
+        const colors = ["#ff8ba7", "#ffc6ff", "#bde0fe", "#cdb4db", "#ffb3c1"];
+        for (let i = 0; i < 18; i++) {
+          const dot = document.createElement("div");
+          dot.className = "confetti-dot";
+          dot.style.left = Math.random() * 100 + "vw";
+          dot.style.top = "-10px";
+          dot.style.background = colors[Math.floor(Math.random() * colors.length)];
+          dot.style.animationDuration = 1.2 + Math.random() * 0.7 + "s";
+          document.body.appendChild(dot);
+          setTimeout(() => dot.remove(), 1700);
+        }
+      }
+
+      function goToIndex(newIndex, fromDot) {
+        if (newIndex < 0) newIndex = 0;
+        if (newIndex > total - 1) newIndex = total - 1;
+        currentIndex = newIndex;
+        showCard(currentIndex);
+        if (!fromDot) createConfetti();
+      }
+
+      prevBtn.addEventListener("click", function () {
+        goToIndex(currentIndex - 1, false);
+      });
+
+      nextBtn.addEventListener("click", function () {
+        goToIndex(currentIndex + 1, false);
+      });
+
+      // mobile swipe: optional but nice
+      let startX = null;
+      const wrapper = document.querySelector(".letters-wrapper");
+
+      wrapper.addEventListener("touchstart", function (e) {
+        startX = e.touches[0].clientX;
+      });
+
+      wrapper.addEventListener("touchend", function (e) {
+        if (startX === null) return;
+        const endX = e.changedTouches[0].clientX;
+        const diff = startX - endX;
+        if (Math.abs(diff) > 50) {
+          if (diff > 0) {
+            goToIndex(currentIndex + 1, false);
+          } else {
+            goToIndex(currentIndex - 1, false);
+          }
+        }
+        startX = null;
+      });
+
+      // init
+      createDots();
+      showCard(0);
+      createConfetti();
+    });
+  </script>
+</body>
+</html>
